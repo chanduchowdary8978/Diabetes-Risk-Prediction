@@ -189,4 +189,14 @@ Findings:
 - Add missing-value handling pipeline  
 - Deploy using FastAPI  
 - Monitor calibration and drift  
-- Extend to survival analysis  
+- Extend to survival analysis
+
+---
+
+## Evaluation boundaries and responsible use
+
+This is a retrospective modeling exercise on a cross-sectional BRFSS-style survey dataset. The reported ROC-AUC (≈0.81) and PR-AUC (≈0.44) are specific to the documented split and preprocessing pipeline; they are not estimates of performance in a clinical population or on future patients. The dataset contains self-reported survey variables and cannot establish diagnosis or causation.
+
+Threshold selection is a decision policy, not a universal optimum. The stated precision constraint (precision ≥ 0.30) reflects an experiment-specific objective and may be inappropriate under different prevalence, costs, or care pathways. Report the selected threshold, confusion matrix, positive-class prevalence, and confidence intervals alongside headline metrics when comparing runs.
+
+Calibration, subgroup fairness checks, and noise tests are useful diagnostics, but they do not establish clinical fairness or safety. This project is for educational research only and must not be used to diagnose diabetes, recommend treatment, or replace professional medical assessment.
