@@ -200,3 +200,33 @@ This is a retrospective modeling exercise on a cross-sectional BRFSS-style surve
 Threshold selection is a decision policy, not a universal optimum. The stated precision constraint (precision ≥ 0.30) reflects an experiment-specific objective and may be inappropriate under different prevalence, costs, or care pathways. Report the selected threshold, confusion matrix, positive-class prevalence, and confidence intervals alongside headline metrics when comparing runs.
 
 Calibration, subgroup fairness checks, and noise tests are useful diagnostics, but they do not establish clinical fairness or safety. This project is for educational research only and must not be used to diagnose diabetes, recommend treatment, or replace professional medical assessment.
+
+---
+
+## Visual workflow
+
+```mermaid
+flowchart TD
+    A(["BRFSS-style survey data"]) --> B["Data cleaning and EDA"]
+    B --> C["Feature engineering<br/>BMI · interactions · burden"]
+    C --> D["Stratified train / validation / test"]
+    D --> E["Baseline and candidate models"]
+    E --> F["Optuna tuning with CV"]
+    F --> G["Probability calibration<br/>Platt / Isotonic"]
+    G --> H["Validation threshold selection<br/>Recall subject to precision constraint"]
+    H --> I["Held-out test evaluation"]
+    I --> J["Fairness · robustness · stability"]
+    J --> K(["Risk score and model interpretation"])
+    classDef data fill:#e8f1ff,stroke:#356ac3,color:#142b4d
+    classDef prep fill:#f1eaff,stroke:#7952b3,color:#30204b
+    classDef model fill:#fff2d9,stroke:#b7791f,color:#4a3210
+    classDef validation fill:#dff3f2,stroke:#278b86,color:#153d3a
+    classDef output fill:#e6f5ed,stroke:#27835a,color:#153d2b
+    class A data
+    class B,C,D prep
+    class E,F model
+    class G,H,I,J validation
+    class K output
+```
+
+Thresholds are selected on validation data, not the final test set. This retrospective survey-modeling project is not a diagnostic tool.
